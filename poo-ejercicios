@@ -1,0 +1,223 @@
+console.log("=".repeat(80));
+console.log("EJERCICIOS DE PROGRAMACIÓN ORIENTADA A OBJETOS");
+console.log("=".repeat(80));
+
+console.log("\n--- EJERCICIO 1: CALCULO DE IMC ---\n");
+
+class CalculadoraIMC {
+    constructor(nombre, peso, altura, genero) {
+        this.nombre = nombre;
+        this.peso = peso; // en kilogramos
+        this.altura = altura; // en metros
+        this.genero = genero;
+    }
+
+    calcularIMC() {
+        const imc = this.peso / (this.altura * this.altura);
+        return imc.toFixed(2);
+    }
+
+    obtenerClasificacion(imc) {
+        if (imc < 18.5) return "Bajo peso";
+        if (imc >= 18.5 && imc < 25) return "Peso normal";
+        if (imc >= 25 && imc < 30) return "Sobrepeso";
+        return "Obesidad";
+    }
+
+    mostrarResultado() {
+        const imc = this.calcularIMC();
+        const clasificacion = this.obtenerClasificacion(parseFloat(imc));
+        
+        console.log(`Cliente: ${this.nombre}`);
+        console.log(`Género: ${this.genero}`);
+        console.log(`Peso: ${this.peso} kg`);
+        console.log(`Altura: ${this.altura} m`);
+        console.log(`IMC: ${imc}`);
+        console.log(`Clasificación: ${clasificacion}`);
+        console.log("-".repeat(50));
+    }
+}
+
+const cliente1 = new CalculadoraIMC("Juan Pérez", 75, 1.75, "Masculino");
+cliente1.mostrarResultado();
+
+const cliente2 = new CalculadoraIMC("María López", 62, 1.65, "Femenino");
+cliente2.mostrarResultado();
+
+const cliente3 = new CalculadoraIMC("Carlos Martínez", 90, 1.80, "Masculino");
+cliente3.mostrarResultado();
+
+
+console.log("\n--- EJERCICIO 2: CONVERSIONES DE TEMPERATURA ---\n");
+
+class ConvertidorTemperatura {
+    constructor(temperatura, escalaOrigen) {
+        this.temperatura = temperatura;
+        this.escalaOrigen = escalaOrigen.toUpperCase();
+    }
+
+    fahrenheitACelsius() {
+        return (this.temperatura - 32) * 5 / 9;
+    }
+
+    celsiusAFahrenheit() {
+        return (this.temperatura * 9 / 5) + 32;
+    }
+
+    kelvinAFahrenheit() {
+        return (this.temperatura - 273.15) * 9 / 5 + 32;
+    }
+
+    kelvinACelsius() {
+        return this.temperatura - 273.15;
+    }
+
+    celsiusAKelvin() {
+        return this.temperatura + 273.15;
+    }
+
+    fahrenheitAKelvin() {
+        return (this.temperatura - 32) * 5 / 9 + 273.15;
+    }
+
+    convertir(escalaDestino) {
+        escalaDestino = escalaDestino.toUpperCase();
+        let resultado;
+
+        if (this.escalaOrigen === escalaDestino) {
+            return `${this.temperatura} ${this.escalaOrigen}`;
+        }
+
+        if (this.escalaOrigen === "FAHRENHEIT" && escalaDestino === "CELSIUS") {
+            resultado = this.fahrenheitACelsius();
+        } else if (this.escalaOrigen === "CELSIUS" && escalaDestino === "FAHRENHEIT") {
+            resultado = this.celsiusAFahrenheit();
+        } else if (this.escalaOrigen === "KELVIN" && escalaDestino === "FAHRENHEIT") {
+            resultado = this.kelvinAFahrenheit();
+        } else if (this.escalaOrigen === "KELVIN" && escalaDestino === "CELSIUS") {
+            resultado = this.kelvinACelsius();
+        } else if (this.escalaOrigen === "CELSIUS" && escalaDestino === "KELVIN") {
+            resultado = this.celsiusAKelvin();
+        } else if (this.escalaOrigen === "FAHRENHEIT" && escalaDestino === "KELVIN") {
+            resultado = this.fahrenheitAKelvin();
+        }
+
+        return resultado.toFixed(2);
+    }
+
+    mostrarConversion(escalaDestino) {
+        const resultado = this.convertir(escalaDestino);
+        console.log(`${this.temperatura}° ${this.escalaOrigen} = ${resultado}° ${escalaDestino.toUpperCase()}`);
+    }
+}
+
+const temp1 = new ConvertidorTemperatura(32, "Fahrenheit");
+temp1.mostrarConversion("Celsius");
+
+const temp2 = new ConvertidorTemperatura(25, "Celsius");
+temp2.mostrarConversion("Fahrenheit");
+
+const temp3 = new ConvertidorTemperatura(300, "Kelvin");
+temp3.mostrarConversion("Fahrenheit");
+
+const temp4 = new ConvertidorTemperatura(273.15, "Kelvin");
+temp4.mostrarConversion("Celsius");
+
+const temp5 = new ConvertidorTemperatura(100, "Celsius");
+temp5.mostrarConversion("Kelvin");
+
+console.log("-".repeat(50));
+
+
+console.log("\n--- EJERCICIO 3: REGISTRO DE NOTAS ---\n");
+
+class Nota {
+    constructor(titulo, detalle) {
+        this.titulo = titulo;
+        this.detalle = detalle;
+    }
+
+    contarPalabras() {
+        // Eliminar espacios extras y contar palabras
+        const palabras = this.detalle.trim().split(/\s+/);
+        return palabras.filter(palabra => palabra.length > 0).length;
+    }
+
+    guardarNota() {
+        const cantidadPalabras = this.contarPalabras();
+        
+        console.log("=== NOTA GUARDADA ===");
+        console.log(`Título: ${this.titulo}`);
+        console.log(`Detalle: ${this.detalle}`);
+        console.log(`Cantidad de palabras en el detalle: ${cantidadPalabras}`);
+        console.log("-".repeat(50));
+    }
+}
+
+const nota1 = new Nota(
+    "Reunión de proyecto",
+    "Discutir los avances del proyecto de programación orientada a objetos y definir los próximos pasos."
+);
+nota1.guardarNota();
+
+const nota2 = new Nota(
+    "Lista de compras",
+    "Comprar leche huevos pan mantequilla y frutas para la semana."
+);
+nota2.guardarNota();
+
+const nota3 = new Nota(
+    "Recordatorio importante",
+    "No olvidar entregar el trabajo de investigación el próximo viernes antes de las cinco de la tarde."
+);
+nota3.guardarNota();
+
+
+console.log("\n--- EJERCICIO 4: SISTEMA DE SANCIONES ESTUDIANTILES ---\n");
+
+class SistemaMultas {
+    constructor() {
+        this.tarifasMultas = {
+            "llegada_tardia": { descripcion: "Llegada tardía", monto: 1 },
+            "caminar_pasillos": { descripcion: "Caminar por los pasillos en horas de clase", monto: 3 },
+            "vestimenta_inapropiada": { descripcion: "No andar vestimenta apropiada", monto: 5 },
+            "mal_uso_instalaciones": { descripcion: "No hacer uso adecuado de las instalaciones", monto: 10 }
+        };
+    }
+
+    calcularMulta(nombreEstudiante, tipoInfraccion) {
+        const infraccion = this.tarifasMultas[tipoInfraccion];
+        
+        if (infraccion) {
+            console.log("=== SANCIÓN IMPUESTA ===");
+            console.log(`Estudiante: ${nombreEstudiante}`);
+            console.log(`Infracción: ${infraccion.descripcion}`);
+            console.log(`Total a cancelar: $${infraccion.monto}.00`);
+            console.log("-".repeat(50));
+        } else {
+            console.log("Tipo de infracción no válida.");
+        }
+    }
+
+    mostrarTarifas() {
+        console.log("=== TARIFAS DE MULTAS ===");
+        for (let clave in this.tarifasMultas) {
+            const infraccion = this.tarifasMultas[clave];
+            console.log(`• ${infraccion.descripcion}: $${infraccion.monto}.00`);
+        }
+        console.log("-".repeat(50));
+    }
+}
+
+const sistemaMultas = new SistemaMultas();
+
+sistemaMultas.mostrarTarifas();
+
+sistemaMultas.calcularMulta("Pedro González", "llegada_tardia");
+sistemaMultas.calcularMulta("Ana Rodríguez", "caminar_pasillos");
+sistemaMultas.calcularMulta("Luis Hernández", "vestimenta_inapropiada");
+sistemaMultas.calcularMulta("Sofia Ramírez", "mal_uso_instalaciones");
+
+console.log("\n" + "=".repeat(80));
+console.log("TODOS LOS EJERCICIOS COMPLETADOS EXITOSAMENTE");
+console.log("=".repeat(80));
